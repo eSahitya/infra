@@ -22,7 +22,11 @@ $C exec -T -e SRC="$SRC" -e NAME="$NAME" -e DEPLOY_ARGS="${DEPLOY_ARGS:-}" app b
 	rm -rf "$tmp"
 	git clone --quiet --bare "$SRC" "$tmp"
 	# The site names each repository after the book identifier, for example premchand_idgah.git.
-	id=$(git -C "$tmp" show HEAD:src/epub/content.opf | grep -oE "<dc:identifier id=\"uid\">https://esahitya.org/ebooks/[^<]+" | sed "s|.*/ebooks/||; s|/|_|g")
+	id=$(git -C "$tmp" show HEAD:src/epub/content.opf | { grep -oE "<dc:identifier id=\"uid\">https://esahitya.org/ebooks/[^<]+" || true; } | sed "s|.*/ebooks/||; s|/|_|g")
+	if [ -z "$id" ]; then
+		echo "Error: no https://esahitya.org/ebooks/... identifier in src/epub/content.opf at HEAD of $SRC. Is the work committed?" >&2
+		exit 1
+	fi
 	dest="/standardebooks.org/ebooks/$id.git"
 	rm -rf "$dest"; mv "$tmp" "$dest"
 	export PATH=/standardebooks.org/web/.venv/bin:$PATH
