@@ -30,6 +30,6 @@ $C exec -T -e SRC="$SRC" -e NAME="$NAME" -e DEPLOY_ARGS="${DEPLOY_ARGS:-}" app b
 	dest="/standardebooks.org/ebooks/$id.git"
 	rm -rf "$dest"; mv "$tmp" "$dest"
 	export PATH=/standardebooks.org/web/.venv/bin:$PATH
-	/standardebooks.org/web/scripts/deploy-ebook-to-www-hindi $DEPLOY_ARGS --group se "$dest"
+	/standardebooks.org/web/scripts/deploy-ebook-to-www-hindi --no-bulk-downloads $DEPLOY_ARGS --group se "$dest"
 	service php8.5-fpm restart
 '
