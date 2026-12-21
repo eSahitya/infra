@@ -33,6 +33,8 @@ for d in cli fpm; do
 	for v in /etc/php/*/$d; do
 		ln -sf $W/config/php/fpm/$SITE.ini "$v/conf.d/"
 		ln -sf "$SECRETS/$SITE-secrets.ini" "$v/conf.d/"
+		# Loaded last, so a different public name (for example esahitya.test locally) wins.
+		echo "app.site_domain = \"${SITE_DOMAIN:-$SITE}\"" > "$v/conf.d/zz-site-domain.ini"
 	done
 done
 for v in /etc/php/*/fpm; do ln -sf $W/config/php/fpm/$SITE.conf "$v/pool.d/"; done

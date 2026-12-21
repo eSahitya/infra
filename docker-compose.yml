@@ -4,6 +4,8 @@ services:
   app:
     build: .
     restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-esahitya.org}
     volumes:
       # The site code: a checkout of eSahitya/web. Update with `git pull`.
       - ${WEB_DIR:-../web}:/standardebooks.org/web
