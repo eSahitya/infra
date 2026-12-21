@@ -41,7 +41,7 @@ mkdir -p /standardebooks.org/ebooks /var/log/local/apache
 
 service mariadb start
 # Create the schema only the first time; the database lives in a volume.
-if [ ! -d /var/lib/mysql/se ]; then
+if [ ! -d /var/lib/mariadb/se ]; then
 	mariadb < config/sql/se.sql; mariadb < config/sql/users.sql
 	for f in config/sql/se/*.sql; do mariadb se < "$f"; done
 fi

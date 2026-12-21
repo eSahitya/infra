@@ -10,7 +10,7 @@ services:
       # Generated books, the database, the search index, certs and secrets all live in volumes.
       - ebooks:/standardebooks.org/ebooks
       - state:/standardebooks.org/state
-      - mysql:/var/lib/mysql
+      - mysql:/var/lib/mariadb
       - manticore:/var/lib/manticore
       - logs:/var/log/local
   caddy:
