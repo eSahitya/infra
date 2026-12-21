@@ -1,0 +1,10 @@
+# Local testing override:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+# Add `127.0.0.1 esahitya.org` to /etc/hosts and browse to https://esahitya.org
+# (accept the local certificate warning, or trust Caddy's local CA).
+services:
+  caddy:
+    volumes:
+      - ./Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config

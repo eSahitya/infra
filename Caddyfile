@@ -1,0 +1,12 @@
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy https://app:443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}

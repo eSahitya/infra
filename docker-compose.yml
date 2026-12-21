@@ -1,0 +1,36 @@
+# Runs the eSahitya site: the app (Apache, PHP, MariaDB, Manticore) behind Caddy,
+# which gets and renews the public HTTPS certificate automatically.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    volumes:
+      # The site code: a checkout of eSahitya/web. Update with `git pull`.
+      - ${WEB_DIR:-../web}:/standardebooks.org/web
+      # Generated books, the database, the search index, certs and secrets all live in volumes.
+      - ebooks:/standardebooks.org/ebooks
+      - state:/standardebooks.org/state
+      - mysql:/var/lib/mysql
+      - manticore:/var/lib/manticore
+      - logs:/var/log/local
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-esahitya.org}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  ebooks:
+  state:
+  mysql:
+  manticore:
+  logs:
+  caddy_data:
+  caddy_config:

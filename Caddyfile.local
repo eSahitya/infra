@@ -1,0 +1,12 @@
+# Local testing: Caddy issues its own internal certificate.
+{
+	local_certs
+}
+
+{$SITE_DOMAIN} {
+	reverse_proxy https://app:443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
