@@ -1,0 +1,8 @@
+[Unit]
+Description=Deploy eSahitya updates from GitHub
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/home/ubuntu/esahitya/infra/scripts/sync.sh
