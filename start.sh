@@ -24,6 +24,9 @@ fi
 
 [ -d vendor ] || composer install --no-dev
 [ -d .venv ] || { python3 -m venv .venv && .venv/bin/pip install standardebooks; }
+# Feed generation expects the tools' data files under /standardebooks.org/tools.
+mkdir -p /standardebooks.org/tools/se
+ln -sfn "$(.venv/bin/python -c 'import se,os;print(os.path.join(os.path.dirname(se.__file__),"data"))')" /standardebooks.org/tools/se/data
 
 ln -sf $W/config/apache/$SITE.conf /etc/apache2/sites-available/
 for d in cli fpm; do
