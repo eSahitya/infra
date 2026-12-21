@@ -41,6 +41,8 @@ ln -sf $W/config/mariadb/99-se.cnf /etc/mysql/mariadb.conf.d/
 mv -n /etc/manticoresearch/manticore.conf /etc/manticoresearch/manticore.conf.bak
 ln -sf $W/config/manticore/manticore.conf /etc/manticoresearch/manticore.conf
 mkdir -p /standardebooks.org/ebooks /var/log/local/apache
+# Feed output directory that git does not track.
+mkdir -p $W/www/feeds/onix
 
 service mariadb start
 # Create the schema only the first time; the database lives in a volume.
