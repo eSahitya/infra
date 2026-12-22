@@ -1,3 +1,4 @@
 # Book repositories deployed to the site. One git URL per line.
 # Adding a line here (and pushing) publishes the book within a few minutes.
 https://github.com/eSahitya/premchand-idgah.git
+https://github.com/eSahitya/premchand-godan.git
