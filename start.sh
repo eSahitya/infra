@@ -60,6 +60,11 @@ sleep 5
 if ! mariadb -P9306 -h127.0.0.1 -e 'SHOW TABLES' 2>/dev/null | grep -q .; then
 	for f in config/manticore/*.sql; do mariadb -P9306 -h127.0.0.1 < "$f"; done
 fi
+# Search index settings for indexes created before them. Safe to repeat.
+# Devanagari vowel signs are part of words, and fuzzy search needs infixes.
+if mariadb -P9306 -h127.0.0.1 -e "ALTER TABLE ebooks min_infix_len='2' charset_table='non_cont, U+0900..U+0963, U+0966..U+097F'"; then
+	scripts/rebuild-search-db --ebooks-only || echo "Search index rebuild failed"
+fi
 
 a2dissite 000-default >/dev/null 2>&1 || true
 a2ensite $SITE
