@@ -1,0 +1,27 @@
+# Shared validation for every book repository. A book calls it with:
+#   jobs:
+#     validate:
+#       uses: eSahitya/infra/.github/workflows/validate-book.yml@main
+name: Validate book
+on:
+  workflow_call:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: book
+      - uses: actions/checkout@v4
+        with:
+          repository: eSahitya/infra
+          path: infra
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install standardebooks
+      - name: Build and run epubcheck
+        run: se build --check --output-dir out book
+      - name: Lint
+        run: python3 infra/tools/lint-book.py book
