@@ -5,3 +5,4 @@ cd "$(dirname "$0")/.."
 git -C "${WEB_DIR:-../web}" pull --ff-only
 docker compose up -d --build
 docker compose exec -T app service php8.5-fpm restart
+docker compose exec -T app sh -c 'apachectl configtest && service apache2 reload'

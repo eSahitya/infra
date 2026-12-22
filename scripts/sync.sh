@@ -34,6 +34,8 @@ fi
 if [ -n "$INFRA_CHANGED$WEB_CHANGED" ]; then
 	log "restarting php-fpm"
 	docker compose exec -T app service php8.5-fpm restart
+	# Apache reads its config (a symlink into web/config) only at start, so reload it when the code or config changed.
+	docker compose exec -T app sh -c 'apachectl configtest && service apache2 reload' || log "Apache reload failed"
 fi
 git rev-parse HEAD > "$STATE/infra.sha"
 git -C "$WEB" rev-parse HEAD > "$STATE/web.sha"
