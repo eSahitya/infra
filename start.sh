@@ -52,6 +52,9 @@ if [ ! -d /var/lib/mariadb/se ]; then
 	mariadb < config/sql/se.sql; mariadb < config/sql/users.sql
 	for f in config/sql/se/*.sql; do mariadb se < "$f"; done
 fi
+# Schema changes for databases created before them. Safe to repeat.
+# Percent-encoded Devanagari source URLs are longer than the upstream 255 characters.
+mariadb se -e 'ALTER TABLE EbookSources MODIFY Url varchar(1024) NOT NULL'
 (searchd --config /etc/manticoresearch/manticore.conf &)
 sleep 5
 if ! mariadb -P9306 -h127.0.0.1 -e 'SHOW TABLES' 2>/dev/null | grep -q .; then
