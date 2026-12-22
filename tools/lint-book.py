@@ -18,6 +18,11 @@ DROPPED = {
 	"t-057": "treats the lowercase brand name eSahitya at the start of a paragraph as a typo",
 }
 
+# Dropped only when the first line also contains the text, so the rule still checks real book files.
+DROPPED_WHEN = {
+	("f-008", "workflows"): "the .github/workflows folder holds our CI, not book content",
+}
+
 if len(sys.argv) != 2:
 	sys.exit(__doc__)
 
@@ -37,7 +42,10 @@ for line in output.splitlines():
 	if current is not None:
 		current["lines"].append(line)
 
-kept = [b for b in blocks if b["code"] not in DROPPED]
+def is_dropped(b):
+	return b["code"] in DROPPED or any(b["code"] == c and text in b["lines"][0] for c, text in DROPPED_WHEN)
+
+kept = [b for b in blocks if not is_dropped(b)]
 for b in kept:
 	print("\n".join(b["lines"]))
 errors = [b for b in kept if b["kind"] == "Error"]
