@@ -1,6 +1,8 @@
 {$SITE_DOMAIN} {
 	encode zstd gzip
 	reverse_proxy https://app:443 {
+		# Caddy would otherwise send `app:443`, and the site builds its redirects from the requested host.
+		header_up Host {host}
 		transport http {
 			tls_insecure_skip_verify
 		}

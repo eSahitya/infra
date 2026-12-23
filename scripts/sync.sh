@@ -30,6 +30,8 @@ WEB_CHANGED=
 if [ -n "$INFRA_CHANGED" ]; then
 	log "docker compose up --build"
 	docker compose up -d --build
+	# `up` leaves Caddy running when only its mounted config changed.
+	docker compose restart caddy
 fi
 if [ -n "$INFRA_CHANGED$WEB_CHANGED" ]; then
 	log "restarting php-fpm"
