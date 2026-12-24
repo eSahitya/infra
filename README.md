@@ -7,6 +7,7 @@ MariaDB, Manticore search) behind Caddy, which gets and renews the HTTPS certifi
 
     ~/esahitya/web      a checkout of eSahitya/web
     ~/esahitya/infra    a checkout of this repo
+    ~/esahitya/audio    narrated audio clips, served at /audio/ (not in git)
 
 Books, the database, the search index, secrets and certificates live in Docker volumes, so
 rebuilding the containers does not lose them.
@@ -32,6 +33,14 @@ Point the DNS A record for `esahitya.org` (and `www`) at the server first, with 
 
 The server needs read access to the book repo, for example a deploy key. Epub validation runs by
 default; set `DEPLOY_ARGS=--no-epubcheck` to skip it.
+
+## Adding narrated audio
+
+Clips are named after the text they read; `scripts/audio-import` in the web repo does the naming.
+Copy them up with rsync, which skips files already on the server. No deploy is needed: the
+read-aloud player finds a clip as soon as the file is there.
+
+    rsync -av ../audio/ ubuntu@esahitya.org:esahitya/audio/
 
 ## Updating the site
 

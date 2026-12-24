@@ -9,6 +9,8 @@ services:
     volumes:
       # The site code: a checkout of eSahitya/web. Update with `git pull`.
       - ${WEB_DIR:-../web}:/standardebooks.org/web
+      # Narrated audio clips, served at /audio/. Kept outside git; upload new clips with rsync.
+      - ${AUDIO_DIR:-../audio}:/standardebooks.org/audio:ro
       # Generated books, the database, the search index, certs and secrets all live in volumes.
       - ebooks:/standardebooks.org/ebooks
       - state:/standardebooks.org/state

@@ -28,6 +28,8 @@ WEB_CHANGED=
 [ "$(cat "$STATE/web.sha" 2>/dev/null || true)" != "$(git -C "$WEB" rev-parse HEAD)" ] && WEB_CHANGED=1
 
 if [ -n "$INFRA_CHANGED" ]; then
+	# Create the audio folder ourselves: if Docker creates it for the mount, root owns it and rsync can't write to it.
+	mkdir -p "${AUDIO_DIR:-../audio}"
 	log "docker compose up --build"
 	docker compose up -d --build
 	# `up` leaves Caddy running when only its mounted config changed.
